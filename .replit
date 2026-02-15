@@ -1,0 +1,26 @@
+{
+  "run": "npm run dev",
+  "language": "nodejs",
+  "entrypoint": "app/page.tsx",
+  "onBoot": "npm install",
+  "interpreter": [
+    "bash",
+    "-c"
+  ],
+  "packager": {
+    "language": "nodejs",
+    "ignoredPackages": [],
+    "packageSearch": true,
+    "packageSort": "alpha"
+  },
+  "deploy": {
+    "startCommand": "npm start",
+    "run": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "restartPolicyType": "onFailure",
+    "restartPolicyMaxRetries": 10
+  }
+}
